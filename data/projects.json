@@ -1,13 +1,38 @@
 {
   "sectionNote": "Reference Build Library — 17 demonstration systems built to illustrate the Altorz methodology across MIS, Inventory, Financial Modeling, CRM, HR, and Operations Analytics. Each build is fully functional and available for live demo on discovery calls.",
   "categories": [
-    { "id": "all", "label": "All Reference Builds" },
-    { "id": "dashboards", "label": "Dashboards" },
-    { "id": "automation", "label": "Automation Tools" },
-    { "id": "templates", "label": "Templates" },
-    { "id": "etl", "label": "ETL & Data Engineering" },
-    { "id": "systems", "label": "Business Systems" },
-    { "id": "web-apps", "label": "Web Applications" }
+    {
+      "id": "all",
+      "label": "All Reference Builds"
+    },
+    {
+      "id": "dashboards",
+      "label": "Dashboards"
+    },
+    {
+      "id": "automation",
+      "label": "Automation Tools"
+    },
+    {
+      "id": "templates",
+      "label": "Templates"
+    },
+    {
+      "id": "etl",
+      "label": "ETL & Data Engineering"
+    },
+    {
+      "id": "systems",
+      "label": "Business Systems"
+    },
+    {
+      "id": "power-bi",
+      "label": "Power BI + AI"
+    },
+    {
+      "id": "web-apps",
+      "label": "Web Applications"
+    }
   ],
   "projects": [
     {
@@ -19,10 +44,17 @@
       "industry": "Paint Manufacturing",
       "thumbnail": "assets/images/dsr/dsr-mobile-01-company-contact.jpg",
       "image": "assets/images/dsr/dsr-desktop-01-dashboard.png",
-      "tags": ["React", "Supabase", "Mobile-First", "DSR", "Field Sales", "Multi-Role Auth"],
+      "tags": [
+        "React",
+        "Supabase",
+        "Mobile-First",
+        "DSR",
+        "Field Sales",
+        "Multi-Role Auth"
+      ],
       "problem": "The sales team was filing daily visits through a chaotic WhatsApp group — photos of handwritten reports, missed updates, no consolidated view. Branch leadership had zero real-time visibility, and month-end reconciliation ate 2-3 days of manual Excel work. Nobody trusted the numbers.",
       "solution": "A 16-module mobile-first web app built on React + Supabase + Vercel. Field reps file 4-step daily reports from any smartphone browser in under 2 minutes. Role-based access for executives, branch managers, and admins. Live dashboards consolidate team-wide activity in real time. Hosted on the client's own subdomain, fully owned by the business.",
-      "outcome": "Daily reporting time dropped from fragmented WhatsApp chaos to under 2 minutes per rep. Management now sees live visit activity, product-level analytics, team attendance, and area-wise performance on a single dashboard — no month-end consolidation. Equivalent SaaS cost would have been ₹5–8 lakhs per year; built once for ₹75,000.",
+      "outcome": "Daily reporting time dropped from fragmented WhatsApp chaos to under 2 minutes per rep. Management now sees live visit activity, product-level analytics, team attendance, and area-wise performance on a single dashboard — no month-end consolidation.",
       "features": [
         "4-step mobile visit entry (Company, Visit, Business, Follow-up)",
         "GPS-stamped field attendance tracking (no biometric hardware)",
@@ -36,9 +68,93 @@
         "Monthly financials, non-field day tracking, announcements module",
         "Hosted on client subdomain · Owned by the client"
       ],
-      "stack": ["React", "Supabase (Postgres + Auth + Storage)", "Vercel", "Tailwind CSS", "Chart.js", "Lovable (dev)"],
+      "stack": [
+        "React",
+        "Supabase (Postgres + Auth + Storage)",
+        "Vercel",
+        "Tailwind CSS",
+        "Chart.js",
+        "Lovable (dev)"
+      ],
       "featured": true,
       "customBuildNote": "Flagship web application build — delivered as the first reference build in the Altorz Web Applications service line."
+    },
+    {
+      "id": "fieldops-ca-firm",
+      "title": "FieldOps: Staff & Compliance App for a CA Firm",
+      "tagline": "GPS check-ins, work logs, compliance due dates and client documents in one role-based web app. Live demo on fictional data.",
+      "category": "web-apps",
+      "categoryLabel": "Web Application · Live Demo",
+      "industry": "CA & Professional Firms (fictional demo)",
+      "thumbnail": "assets/images/fieldops/fieldops-01-today-map.jpg",
+      "image": "assets/images/fieldops/fieldops-01-today-map.jpg",
+      "tags": [
+        "GPS Check-in",
+        "Role-based",
+        "Compliance",
+        "PWA"
+      ],
+      "problem": "A CA firm's articled assistants spend most days at client offices. Partners can't see who is where or what work was done, GST and TDS due dates live on a whiteboard, and missing client documents are chased one WhatsApp at a time.",
+      "solution": "One web app, one link, three roles. Staff check in at the client's office with GPS and a selfie (flagged if more than 200 m away), log each task with hours, and check out. The partner sees the day on a map, the full work log by staff and client, a compliance tracker with overdue and due-soon items, and a pending-documents list with one-tap WhatsApp reminders. The owner can add clients, staff and compliance items from an Admin tab.",
+      "outcome": "Built as a working demo for Mehta Rao & Associates, a fictional Mumbai CA firm. All firms, people and figures are fictional. Try it live with the demo PINs on the Web Applications page.",
+      "features": [
+        "GPS check-in / check-out with selfie and 200 m distance check",
+        "Daily work log: task, description and hours per client",
+        "Owner map of today's check-ins, flagged visits in red",
+        "Compliance tracker: GST, TDS, ROC, ITR with days left",
+        "Pending documents per client with WhatsApp reminder",
+        "Roles: owner, manager, staff (staff see only their own day)",
+        "Admin: add clients, staff and compliance items without code",
+        "Installs on the phone like an app (PWA)"
+      ],
+      "stack": [
+        "HTML / JS (PWA)",
+        "Google Apps Script API",
+        "Google Sheets",
+        "Leaflet + OpenStreetMap",
+        "Netlify"
+      ],
+      "featured": true,
+      "demoUrl": "/fieldops/",
+      "customBuildNote": "Live demo on fictional data. Open it from the Web Applications page and log in with owner PIN 9999."
+    },
+    {
+      "id": "mis-autopilot-demo",
+      "title": "MIS Autopilot: Sales & Collections MIS for a Distributor",
+      "tagline": "Raw ERP exports in, Power BI dashboard, AI-written owner summary and approved PDF email out. Demo on fictional data.",
+      "category": "power-bi",
+      "categoryLabel": "Power BI + AI Reporting",
+      "industry": "Distribution (fictional demo)",
+      "thumbnail": "assets/images/mis/mis-03-dashboard.jpg",
+      "image": "assets/images/mis/mis-03-dashboard.jpg",
+      "tags": [
+        "Power BI",
+        "Power Query",
+        "AI Summary",
+        "Approval Flow"
+      ],
+      "problem": "Month-end MIS is built by hand: exports pasted into last month's file, ageing rebuilt from scratch, and the owner sees the numbers a week late with nobody writing down what they mean.",
+      "solution": "A Power Query pipeline reads raw sales and receipts exports as they are, a Power BI model calculates sales vs target, collections, outstanding, overdue, 90+ dues, DSO and ageing, and an AI writes a short owner summary only from those calculated figures. A person approves the draft before the owner receives the email with the PDF.",
+      "outcome": "Demo built on a fictional distributor dataset: 20,528 invoice lines, 5,066 receipts, 120 dealers, 40 SKUs and 15 reps. Every total was checked against an independent answer key.",
+      "features": [
+        "Reads raw Tally / ERP exports with headers and Indian date formats",
+        "One-click refresh for a new month",
+        "Sales vs target, collections, outstanding, overdue, DSO, ageing",
+        "Region, branch and rep filters",
+        "AI summary written only from calculated figures",
+        "Approve or decline before anything is sent",
+        "Owner email with dashboard PDF"
+      ],
+      "stack": [
+        "Power BI",
+        "Power Query",
+        "DAX",
+        "n8n",
+        "AI API"
+      ],
+      "featured": true,
+      "demoUrl": "/mis-autopilot.html",
+      "customBuildNote": "Demo on fictional data. See every step on the MIS Autopilot page."
     },
     {
       "id": "datacleanerpro-ribbon-tool",
@@ -64,8 +180,17 @@
         "One-click Data Quality Report",
         "Utilities: freeze header, autofit, print area, CSV export"
       ],
-      "stack": ["Excel", "VBA", "Custom Ribbon XML", "Office Add-in"],
-      "tags": ["Altorz Ribbon™", "Automation Product", "Reference Build #1"],
+      "stack": [
+        "Excel",
+        "VBA",
+        "Custom Ribbon XML",
+        "Office Add-in"
+      ],
+      "tags": [
+        "Altorz Ribbon™",
+        "Automation Product",
+        "Reference Build #1"
+      ],
       "industry": "Cross-industry · Finance / HR / MIS / CRM / Ops",
       "customBuildNote": "DataCleanerPro is Reference Build #1 of the Altorz Ribbon™ methodology. Every Altorz client system ships as a custom ribbon tailored to their specific workflow — finance reconciliation, HR onboarding, CRM hygiene, MIS automation, QA validation. Your repetitive process becomes a one-click button on your own custom Excel tab."
     },
@@ -89,8 +214,18 @@
         "Department & product category contribution",
         "Custom date range + scenario filters"
       ],
-      "stack": ["Excel", "Power Query", "Power Pivot", "DAX", "Conditional Formatting"],
-      "tags": ["Finance", "Executive Reporting", "KPI"],
+      "stack": [
+        "Excel",
+        "Power Query",
+        "Power Pivot",
+        "DAX",
+        "Conditional Formatting"
+      ],
+      "tags": [
+        "Finance",
+        "Executive Reporting",
+        "KPI"
+      ],
       "industry": "Finance / Manufacturing / SME"
     },
     {
@@ -115,8 +250,18 @@
         "Deal age & velocity tracking",
         "Dealer scheme calculator (manufacturing-ready)"
       ],
-      "stack": ["Excel", "Power Query", "Conditional Formatting", "VBA"],
-      "tags": ["CRM", "Sales", "Pipeline", "Manufacturing-ready"],
+      "stack": [
+        "Excel",
+        "Power Query",
+        "Conditional Formatting",
+        "VBA"
+      ],
+      "tags": [
+        "CRM",
+        "Sales",
+        "Pipeline",
+        "Manufacturing-ready"
+      ],
       "industry": "B2B Manufacturing / Distribution"
     },
     {
@@ -140,8 +285,17 @@
         "Refresh log + data dictionary tabs",
         "Linked executive dashboard output"
       ],
-      "stack": ["Power Query", "M Language", "Excel", "Power Pivot"],
-      "tags": ["ETL", "Data Engineering", "Automation"],
+      "stack": [
+        "Power Query",
+        "M Language",
+        "Excel",
+        "Power Pivot"
+      ],
+      "tags": [
+        "ETL",
+        "Data Engineering",
+        "Automation"
+      ],
       "industry": "Manufacturing / Retail / Distribution",
       "demoUrl": "assets/etl-demo.html"
     },
@@ -166,8 +320,17 @@
         "Warehouse utilization %",
         "Shipment delay analytics"
       ],
-      "stack": ["Excel", "Power Query", "Conditional Formatting", "Forecast.ETS"],
-      "tags": ["Inventory", "Supply Chain", "Operations"],
+      "stack": [
+        "Excel",
+        "Power Query",
+        "Conditional Formatting",
+        "Forecast.ETS"
+      ],
+      "tags": [
+        "Inventory",
+        "Supply Chain",
+        "Operations"
+      ],
       "industry": "Manufacturing / Distribution"
     },
     {
@@ -191,8 +354,17 @@
         "Sales rep performance table",
         "Sales funnel with conversion %"
       ],
-      "stack": ["Excel", "Power Query", "Pivot Charts", "Maps"],
-      "tags": ["Sales", "Revenue", "Growth"],
+      "stack": [
+        "Excel",
+        "Power Query",
+        "Pivot Charts",
+        "Maps"
+      ],
+      "tags": [
+        "Sales",
+        "Revenue",
+        "Growth"
+      ],
       "industry": "B2B Sales / Manufacturing"
     },
     {
@@ -216,8 +388,17 @@
         "Financial ratio intelligence",
         "Pipeline-to-revenue bridge"
       ],
-      "stack": ["Excel", "Advanced Formulas", "Scenario Manager", "Data Tables"],
-      "tags": ["Financial Modeling", "Valuation", "Forecasting"],
+      "stack": [
+        "Excel",
+        "Advanced Formulas",
+        "Scenario Manager",
+        "Data Tables"
+      ],
+      "tags": [
+        "Financial Modeling",
+        "Valuation",
+        "Forecasting"
+      ],
       "industry": "Manufacturing / SME / Growth-stage"
     },
     {
@@ -241,8 +422,17 @@
         "Skill gap heatmap",
         "Workforce health score"
       ],
-      "stack": ["Excel", "Power Query", "Conditional Formatting", "Pivot Tables"],
-      "tags": ["HR", "Analytics", "Workforce"],
+      "stack": [
+        "Excel",
+        "Power Query",
+        "Conditional Formatting",
+        "Pivot Tables"
+      ],
+      "tags": [
+        "HR",
+        "Analytics",
+        "Workforce"
+      ],
       "industry": "Manufacturing / Mid-market"
     },
     {
@@ -266,8 +456,17 @@
         "Top at-risk segment alerts",
         "Reactivation rate tracking"
       ],
-      "stack": ["Excel", "Power Query", "Power Pivot", "DAX"],
-      "tags": ["Customer Analytics", "Churn", "Segmentation"],
+      "stack": [
+        "Excel",
+        "Power Query",
+        "Power Pivot",
+        "DAX"
+      ],
+      "tags": [
+        "Customer Analytics",
+        "Churn",
+        "Segmentation"
+      ],
       "industry": "B2B / Distribution / SaaS"
     },
     {
@@ -291,8 +490,17 @@
         "Lead funnel overview",
         "Engagement metrics tracking"
       ],
-      "stack": ["Excel", "Power Query", "Pivot Charts", "Slicers"],
-      "tags": ["Marketing", "Campaign Analytics", "ROAS"],
+      "stack": [
+        "Excel",
+        "Power Query",
+        "Pivot Charts",
+        "Slicers"
+      ],
+      "tags": [
+        "Marketing",
+        "Campaign Analytics",
+        "ROAS"
+      ],
       "industry": "B2B Marketing / DTC"
     },
     {
@@ -316,8 +524,17 @@
         "Alerts & exceptions panel",
         "Performance trend (12 months)"
       ],
-      "stack": ["Excel", "Conditional Formatting", "Gauges", "DAX"],
-      "tags": ["KPI", "Balanced Scorecard", "Leadership"],
+      "stack": [
+        "Excel",
+        "Conditional Formatting",
+        "Gauges",
+        "DAX"
+      ],
+      "tags": [
+        "KPI",
+        "Balanced Scorecard",
+        "Leadership"
+      ],
       "industry": "Cross-functional / Manufacturing"
     },
     {
@@ -341,8 +558,17 @@
         "Upcoming deadline tracker",
         "Department resource allocation"
       ],
-      "stack": ["Excel", "Conditional Formatting", "Stacked Bar (Gantt)", "DAX"],
-      "tags": ["Project Management", "Gantt", "PMO"],
+      "stack": [
+        "Excel",
+        "Conditional Formatting",
+        "Stacked Bar (Gantt)",
+        "DAX"
+      ],
+      "tags": [
+        "Project Management",
+        "Gantt",
+        "PMO"
+      ],
       "industry": "Consulting / Manufacturing / Enterprise"
     },
     {
@@ -366,8 +592,17 @@
         "Late arrival analysis",
         "Overtime tracking"
       ],
-      "stack": ["Excel", "Data Validation", "Conditional Formatting", "Pivot Tables"],
-      "tags": ["HR", "Attendance", "Template"],
+      "stack": [
+        "Excel",
+        "Data Validation",
+        "Conditional Formatting",
+        "Pivot Tables"
+      ],
+      "tags": [
+        "HR",
+        "Attendance",
+        "Template"
+      ],
       "industry": "Small Business / SME / Manufacturing"
     },
     {
@@ -391,8 +626,18 @@
         "Invoice history tracker",
         "Payment status monitoring"
       ],
-      "stack": ["Excel", "VBA", "Data Validation", "Mail Merge"],
-      "tags": ["Invoice", "VBA", "Automation", "GST-compliant"],
+      "stack": [
+        "Excel",
+        "VBA",
+        "Data Validation",
+        "Mail Merge"
+      ],
+      "tags": [
+        "Invoice",
+        "VBA",
+        "Automation",
+        "GST-compliant"
+      ],
       "industry": "SME / Manufacturing / Consulting"
     },
     {
@@ -416,8 +661,17 @@
         "12-month expense trend",
         "SLA monitoring"
       ],
-      "stack": ["Excel", "Data Validation", "VBA", "Conditional Formatting"],
-      "tags": ["Finance", "Workflow", "Reimbursement"],
+      "stack": [
+        "Excel",
+        "Data Validation",
+        "VBA",
+        "Conditional Formatting"
+      ],
+      "tags": [
+        "Finance",
+        "Workflow",
+        "Reimbursement"
+      ],
       "industry": "Manufacturing / Mid-market"
     },
     {
@@ -441,8 +695,18 @@
         "3-month payout forecast",
         "Leaderboard with ranking"
       ],
-      "stack": ["Excel", "Advanced Formulas", "Lookup Functions", "VBA"],
-      "tags": ["Sales", "Commission", "Payroll", "Dealer Schemes"],
+      "stack": [
+        "Excel",
+        "Advanced Formulas",
+        "Lookup Functions",
+        "VBA"
+      ],
+      "tags": [
+        "Sales",
+        "Commission",
+        "Payroll",
+        "Dealer Schemes"
+      ],
       "industry": "Sales-driven B2B / Manufacturing"
     },
     {
@@ -466,8 +730,17 @@
         "Multi-scenario planning",
         "Currency-aware (multi-currency)"
       ],
-      "stack": ["Excel", "Power Query", "Waterfall Charts", "DAX"],
-      "tags": ["Budget", "Variance Analysis", "Finance"],
+      "stack": [
+        "Excel",
+        "Power Query",
+        "Waterfall Charts",
+        "DAX"
+      ],
+      "tags": [
+        "Budget",
+        "Variance Analysis",
+        "Finance"
+      ],
       "industry": "Manufacturing / SME Operations"
     }
   ]

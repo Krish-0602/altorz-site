@@ -46,12 +46,20 @@ async function loadData() {
   files.forEach((f, i) => { DATA[f] = results[i]; });
 }
 // ============ RENDER: NAV ============
+const SERVICES_MENU = [
+  { href: '/excel-automation.html', key: 'excel', title: 'Excel Automation', sub: 'Dashboards, VBA, Power Query and the Altorz Ribbon' },
+  { href: '/mis-autopilot.html', key: 'mis', title: 'MIS Autopilot', sub: 'Monthly sales & collections MIS, built and emailed' },
+  { href: '/lead-to-order.html', key: 'l2o', title: 'Lead-to-Order Autopilot', sub: 'Enquiry to approved quote to follow-up' },
+  { href: '/web-applications.html', key: 'webapps', title: 'Web Applications', sub: 'DSR and FieldOps: apps built for your workflow' }
+];
 function renderNav() {
-  const { name } = DATA.profile;
   const nav = document.getElementById('nav');
+  const page = document.body.dataset.page || 'home';
+  const isSvc = ['services', 'excel', 'mis', 'l2o', 'webapps'].includes(page);
+  const act = k => (page === k ? ' class="active"' : '');
   nav.innerHTML = `
     <div class="nav-inner">
-      <a href="#home" class="nav-brand">
+      <a href="/" class="nav-brand" aria-label="Altorz home">
         <div class="brand-mark" style="font-family:Georgia,serif;font-weight:700;font-size:16px;">A</div>
         <span style="display:flex;flex-direction:column;line-height:1.1;">
           <strong style="font-family:Georgia,serif;font-weight:700;font-size:18px;letter-spacing:3px;">ALTORZ</strong>
@@ -59,20 +67,32 @@ function renderNav() {
         </span>
       </a>
       <div class="nav-links">
-  <a href="#webApps">Services</a>
-  <a href="/mis-autopilot.html">MIS Autopilot</a>
-  <a href="#services">Capabilities</a>
-  <a href="#work">Reference Builds</a>
-  <a href="#process">Process</a>
-  <a href="#pricing">Offers</a>
-  <a href="#faq">FAQ</a>
-  <a href="#contact" class="nav-cta">Book a discovery call ${Icons.arrow}</a>
-</div>
+        <a href="/"${act('home')}>Home</a>
+        <div class="nav-dd" id="navDd">
+          <button class="nav-dd-btn${isSvc ? ' active' : ''}" type="button" aria-expanded="false">Services
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dd-menu">
+            ${SERVICES_MENU.map(m => `<a href="${m.href}"${act(m.key)}><strong>${m.title}</strong><small>${m.sub}</small></a>`).join('')}
+            <a href="/services.html" class="dd-all">All services, side by side &rarr;</a>
+          </div>
+        </div>
+        <a href="/reference-builds.html"${act('builds')}>Reference Builds</a>
+        <a href="/about.html"${act('about')}>About</a>
+        <a href="/contact.html"${act('contact')}>Contact</a>
+        <a href="${DATA.profile.contact.calendly}" target="_blank" rel="noopener" class="nav-cta">Book a call ${Icons.arrow}</a>
+      </div>
       <button class="nav-toggle" id="navToggle" aria-label="Menu">${Icons.menu}</button>
     </div>`;
-  document.getElementById('navToggle').addEventListener('click', () => {
-    nav.classList.toggle('menu-open');
+  document.getElementById('navToggle').addEventListener('click', () => nav.classList.toggle('menu-open'));
+  const dd = document.getElementById('navDd');
+  const ddBtn = dd.querySelector('.nav-dd-btn');
+  ddBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dd.classList.toggle('open');
+    ddBtn.setAttribute('aria-expanded', dd.classList.contains('open'));
   });
+  document.addEventListener('click', () => dd.classList.remove('open'));
 }
 // ============ RENDER: HERO ============
 function renderHero() {
@@ -96,8 +116,8 @@ function renderHero() {
           ${p.bio.short}
         </p>
         <div class="hero-actions">
-          <a href="#work" class="btn btn-primary">See the reference builds ${Icons.arrow}</a>
-          <a href="#contact" class="btn btn-secondary">Book a discovery call</a>
+          <a href="/services.html" class="btn btn-primary">Explore services ${Icons.arrow}</a>
+          <a href="/reference-builds.html" class="btn btn-secondary">See the reference builds</a>
         </div>
         <div class="hero-metrics">
           ${p.valueProps.map(v => `
@@ -144,12 +164,12 @@ function renderAbout() {
     <div class="container">
       <div class="section-header reveal">
         <span class="eyebrow"><span class="dot"></span>About Altorz</span>
-        <h2 class="section-title">Excel or Web App — <em>the medium is a choice.</em><br>Clarity is the <em>product.</em></h2>
+        <h2 class="section-title">Excel, Power BI or a web app — <em>the tool is a choice.</em><br>Clarity is the <em>product.</em></h2>
       </div>
       <div class="about-grid">
         <div class="reveal">
           <p class="about-lead">
-            <em>Altorz</em> is a boutique reporting systems consultancy for Businesses — building Automated Excel Systems and Custom Web Applications. Founded and run by Krish Borade, a working operator inside a Mumbai manufacturing firm.
+            <em>Altorz</em> is a boutique reporting systems consultancy for businesses — building Excel systems, automated reporting, sales automation and web applications. Founded and run by Krish Borade, a working operator inside a Mumbai manufacturing firm.
           </p>
           <div class="about-body">
             ${p.bio.long.map(t => `<p>${t}</p>`).join('')}
@@ -176,19 +196,25 @@ function renderServices() {
       <div class="service-tagline">${s.tagline}</div>
       <p class="service-desc">${s.description}</p>
       <div class="service-meta">
-        <span class="price">From ${s.startingFrom}</span>
-        <span class="time">${s.timeline}</span>
+        <span class="time">Typical build: ${s.timeline}</span>
       </div>
     </div>
   `).join('');
   document.getElementById('services').innerHTML = `
     <div class="container">
       <div class="section-header reveal">
-        <span class="eyebrow"><span class="dot"></span>Capabilities</span>
-        <h2 class="section-title">Ten Excel capabilities, <em>one methodology.</em></h2>
-<p class="section-subtitle">The capabilities below power the Excel Automation service — packaged into productized offers or scoped as a bespoke project. All ship through the Altorz Ribbon™. For custom web applications, see the Services section above.</p>
+        <span class="eyebrow"><span class="dot"></span>What we automate</span>
+        <h2 class="section-title">${DATA.services.services.length} Excel capabilities, <em>one methodology.</em></h2>
+<p class="section-subtitle">Pick one, or combine several into one system. Every build is scoped to your files and your team, and ships with documentation your team can follow.</p>
       </div>
-      <div class="services-grid">${html}</div>
+      <div class="services-grid">${html}
+        <a href="/contact.html" class="service-card reveal" style="grid-column: span 2; display:flex; flex-direction:column; justify-content:center;">
+          <div class="service-icon">${Icons.plus}</div>
+          <h3 class="service-title">Something else?</h3>
+          <p class="service-desc">If your team repeats it in Excel every week, it can most likely be automated. Send me the file and I'll tell you how.</p>
+          <span style="color:var(--accent);font-weight:600;font-size:14px;margin-top:8px;">Tell me what you need &rarr;</span>
+        </a>
+      </div>
     </div>`;
 }
 // ============ RENDER: SERVICES (Two Tracks) ============
@@ -234,8 +260,8 @@ function renderWebApps() {
           <div><strong style="color: var(--accent);">17 reference builds</strong> · Portfolio proof</div>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="#services" class="btn btn-secondary">Explore capabilities ${Icons.arrow}</a>
-          <a href="#work" class="btn btn-secondary">See reference builds ${Icons.arrow}</a>
+          <a href="/excel-automation.html#services" class="btn btn-secondary">Explore capabilities ${Icons.arrow}</a>
+          <a href="/reference-builds.html" class="btn btn-secondary">See reference builds ${Icons.arrow}</a>
         </div>
       </div>
 
@@ -255,7 +281,7 @@ function renderWebApps() {
         <div style="padding: 32px; border: 1px dashed var(--text-muted, #A0A2A8); text-align: center; margin-bottom: 32px;">
          <h4 style="font-family: var(--font-display, Georgia); font-size: 22px; margin-bottom: 16px; line-height: 1.3;">These are just <em style="color: var(--accent);">9 of the many</em> web applications we build.</h4>
          <p style="color: var(--text-muted); font-size: 15px; max-width: 640px; margin: 0 auto 24px; line-height: 1.6;">If your requirement isn't listed here but is similar to our offerings — or you have a completely different idea for a web application — we'd love to explore it with you. Let's connect for a quick discovery call and discuss how we can bring your idea to life.</p>
-         <a href="#contact" class="btn btn-secondary">Book a discovery call ${Icons.arrow}</a>
+         <a href="/contact.html" class="btn btn-secondary">Book a discovery call ${Icons.arrow}</a>
         </div>
 
         <!-- SaaS Comparison -->
@@ -281,7 +307,7 @@ function renderWebApps() {
           <p style="color: var(--text-muted); font-size: 15px; line-height: 1.6; margin-bottom: 20px; max-width: 820px;">
             16 integrated modules. Field reps file reports in under 2 minutes. Management sees live dashboards. Built in 4 weeks for ₹75,000 — the equivalent SaaS stack would cost ₹5–8 lakhs per year.
           </p>
-          <a href="#contact" class="btn btn-primary">Discuss a similar build ${Icons.arrow}</a>
+          <a href="/contact.html" class="btn btn-primary">Discuss a similar build ${Icons.arrow}</a>
         </div>
       </div>
 
@@ -298,7 +324,7 @@ function renderWebApps() {
         <p style="font-size: 13px; color: var(--text-muted); margin: -16px 0 28px;">Demo build on a fictional distributor dataset. No client data shown.</p>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <a href="/mis-autopilot.html" class="btn btn-primary">See how MIS Autopilot works ${Icons.arrow}</a>
-          <a href="#contact" class="btn btn-secondary">Book a free 15-minute MIS review ${Icons.arrow}</a>
+          <a href="/contact.html" class="btn btn-secondary">Book a free 15-minute MIS review ${Icons.arrow}</a>
         </div>
       </div>
     </div>`;
@@ -373,18 +399,8 @@ function renderWebAppExplainer() {
       </div>
 
       <!-- 4-WAY COMPARISON -->
-      <div class="services-grid" style="margin-bottom: 72px;">
+      <div class="services-grid svc4" style="margin-bottom: 72px;">
         ${comparisonHtml}
-      </div>
-
-      <!-- USE CASES -->
-      <div class="section-header reveal" style="text-align: center;">
-        <span class="eyebrow" style="justify-content: center;"><span class="dot"></span>Real Scenarios</span>
-        <h3 class="section-title" style="font-size: clamp(28px, 3vw, 36px);">How a web app helps <em>real businesses.</em></h3>
-        <p class="section-subtitle">Six common workflows where a custom web app replaces WhatsApp + Excel + Google Forms chaos.</p>
-      </div>
-      <div class="services-grid" style="margin-bottom: 72px;">
-        ${useCasesHtml}
       </div>
 
       <!-- EXCEL vs WEB APP DECISION TABLE -->
@@ -422,10 +438,6 @@ function renderWebAppExplainer() {
         </div>
       </div>
 
-      <!-- CTA -->
-      <div class="reveal" style="text-align: center; margin-top: 72px;">
-        <a href="#contact" class="btn btn-primary">Book a 30-min discovery call ${Icons.arrow}</a>
-      </div>
     </div>`;
 }
 // ============ RENDER: PORTFOLIO ============
@@ -438,8 +450,8 @@ function renderPortfolio() {
     <div class="container">
       <div class="section-header reveal">
         <span class="eyebrow"><span class="dot"></span>Reference Build Library</span>
-        <h2 class="section-title">18 reference builds. <em>Two mediums.</em></h2>
-        <p class="section-subtitle">17 Excel systems and 1 live web application — all built using the Altorz methodology across MIS, inventory, financial modeling, CRM, HR, operations analytics, and daily reporting. Live demos available on discovery calls.</p>
+        <h2 class="section-title">${DATA.projects.projects.length} reference builds. <em>Every one clickable.</em></h2>
+        <p class="section-subtitle">Excel systems, Power BI reporting and web applications built with the Altorz method across MIS, inventory, finance, CRM, HR, operations and field reporting. Filter by type, then open any build for the problem, the solution and the features.</p>
       </div>
       <div class="portfolio-filters reveal">${filterHtml}</div>
       <div class="portfolio-grid" id="portfolioGrid"></div>
@@ -501,8 +513,8 @@ function renderFeatured() {
     <div class="container">
       <div class="section-header reveal">
         <span class="eyebrow"><span class="dot"></span>Featured Reference Builds</span>
-        <h2 class="section-title">Five builds, in <em>detail.</em></h2>
-        <p class="section-subtitle">The DSR Mobile Web App is Reference Build #1 of the Altorz Web Applications service line — our flagship live production build. DataCleanerPro is Reference Build #1 of the Altorz Ribbon™ methodology — our Excel Automation flagship. Three more Excel builds show how the methodology applies across MIS, ETL, and CRM for manufacturing.</p>
+        <h2 class="section-title">The flagship builds, in <em>detail.</em></h2>
+        <p class="section-subtitle">One flagship from each line of work: web applications, the Altorz Ribbon™, Power BI reporting and Excel systems.</p>
       </div>
       <div class="featured-list">${html}</div>
     </div>`;
@@ -558,7 +570,7 @@ function renderDsrDemo() {
     { num: '16', label: 'Integrated Modules' },
     { num: '4 wks', label: 'Build Timeline' },
     { num: '<2 min', label: 'Per Daily Report' },
-    { num: '₹75k', label: 'One-time Build Cost' }
+    { num: '3', label: 'User Roles' }
   ];
 
   const mobileHtml = mobileScreens.map(s => `
@@ -587,7 +599,7 @@ function renderDsrDemo() {
   document.getElementById('dsrDemo').innerHTML = `
     <div class="container">
       <div class="section-header reveal">
-        <span class="eyebrow"><span class="dot"></span>Live Demo · Web Application</span>
+        <span class="eyebrow"><span class="dot"></span>Build 01 · DSR Web App · Live in production</span>
         <h2 class="section-title">Watch a mobile DSR replace<br>WhatsApp + Excel chaos in <em>50 seconds.</em></h2>
         <p class="section-subtitle">Flagship web application built by Altorz for a Mumbai paint manufacturer. 16 integrated modules, mobile-first, hosted on their own domain. Field reps file daily reports in under 2 minutes. Management sees live dashboards. Zero WhatsApp chaos.</p>
       </div>
@@ -636,7 +648,7 @@ function renderDsrDemo() {
 
       <!-- CTA -->
       <div class="reveal" style="text-align: center;">
-        <a href="#contact" class="btn btn-primary">Discuss a similar build ${Icons.arrow}</a>
+        <a href="/contact.html" class="btn btn-primary">Discuss a similar build ${Icons.arrow}</a>
       </div>
     </div>`;
 }
@@ -654,7 +666,7 @@ function renderSkills() {
     <div class="container">
       <div class="section-header reveal">
         <span class="eyebrow"><span class="dot"></span>The Toolkit</span>
-        <h2 class="section-title">A full <em>stack</em> for both services.<br>Excel automation. <em>Web applications.</em></h2>
+        <h2 class="section-title">The <em>toolkit</em> behind<br>every Altorz build.</h2>
       </div>
       <div class="skills-grid">${html}</div>
     </div>`;
@@ -675,8 +687,8 @@ function renderProcess() {
     <div class="container">
       <div class="section-header reveal">
         <span class="eyebrow"><span class="dot"></span>Process</span>
-        <h2 class="section-title">From <em>discovery</em> to <em>handover</em>.<br>Seven steps for both services. <em>No surprises.</em></h2>
-        <p class="section-subtitle">Whether you're commissioning an Excel System or a Custom Web Application, the Altorz process is the same seven steps — fixed scope, weekly demos, clear timelines, and documented handover. No scope creep, no surprise invoices.</p>
+        <h2 class="section-title">From <em>discovery</em> to <em>handover</em>.<br>The same seven steps <em>for every service.</em></h2>
+        <p class="section-subtitle">Excel system, MIS report, sales automation or web app: the process is the same. Fixed scope, weekly demos, clear timelines and a documented handover.</p>
       </div>
       <div class="process-list">${html}</div>
     </div>`;
@@ -723,7 +735,7 @@ function renderTestimonials() {
       <div class="icon-wrap">${Icons.quote}</div>
       <h3>The Altorz Pilot Program is open.</h3>
       <p>The first three clients get entry-tier pricing in exchange for a testimonial, case study permission, and one warm referral introduction to another business. After the third Pilot client signs, this tier retires permanently.</p>
-      <a href="#contact" class="btn btn-primary">Apply to the Pilot Program ${Icons.arrow}</a>
+      <a href="/contact.html" class="btn btn-primary">Apply to the Pilot Program ${Icons.arrow}</a>
     </div>
   `;
   document.getElementById('testimonials').innerHTML = `
@@ -758,7 +770,7 @@ function renderPricing() {
       <ul class="pricing-list">
         ${t.includes.map(i => `<li>${i}</li>`).join('')}
       </ul>
-      <a href="#contact" class="btn btn-secondary" style="width:100%;justify-content:center;">Book a discovery call ${Icons.arrow}</a>
+      <a href="/contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Book a discovery call ${Icons.arrow}</a>
     </div>
   `).join('');
 
@@ -821,7 +833,7 @@ function renderPricing() {
       <ul class="pricing-list">
         ${t.includes.map(i => `<li>${i}</li>`).join('')}
       </ul>
-      <a href="#contact" class="btn btn-secondary" style="width:100%;justify-content:center;">Book a discovery call ${Icons.arrow}</a>
+      <a href="/contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Book a discovery call ${Icons.arrow}</a>
     </div>
   `).join('');
 
@@ -891,8 +903,8 @@ function renderContact() {
       <div class="contact-grid">
         <div class="contact-cta reveal">
           <div class="eyebrow" style="margin-bottom:20px;"><span class="dot"></span>Let's build the alternative</div>
-          <h2 class="contact-cta-title">Monthly MIS still takes 3 days?<br><em>Let's fix that.</em></h2>
-          <p class="contact-cta-sub">Send me a short brief — even a screenshot of your current reporting workflow. I'll reply within 4 hours during business days with a clear next step. If Altorz isn't the fit, I'll say so.</p>
+          <h2 class="contact-cta-title">Tell me what slows your team down.<br><em>Let's fix that.</em></h2>
+          <p class="contact-cta-sub">Send me a short brief, even a screenshot of your current report or workflow. I'll reply with a clear next step. If Altorz isn't the fit, I'll say so.</p>
           <div class="contact-channels">
             ${channels.map(c => {
               const isLocal = c.href.startsWith('tel:') || c.href.startsWith('mailto:');
@@ -928,37 +940,13 @@ function renderContact() {
           <div class="form-row">
   <label class="form-label">What are you looking to build?</label>
   <select class="form-select" name="service">
-    <option value="">Choose an offer</option>
-    <optgroup label="— Excel Automation —">
-      <option>Executive Dashboards</option>
-      <option>Financial Modeling</option>
-      <option>Customised Excel Automation Tools</option>
-      <option>Power Query ETL</option>
-      <option>VBA Automation</option>
-      <option>MIS Reporting Systems</option>
-      <option>Data Cleaning & Migration</option>
-      <option>CRM & Sales Systems (Excel)</option>
-      <option>Inventory & Supply Chain</option>
-      <option>HR & Workforce Analytics</option>
-      <option>Excel AMC Retainer</option>
-    </optgroup>
-    <optgroup label="— Web Applications —">
-      <option>Daily Reporting System (DSR)</option>
-      <option>Internal CRM Web App</option>
-      <option>Multi-Branch Dashboard</option>
-      <option>Attendance & Check-ins</option>
-      <option>Service / Complaint Ticket System</option>
-      <option>Visit & Route Tracking</option>
-      <option>Order & Inquiry Management</option>
-      <option>Approval Workflows</option>
-      <option>Build Starter (From ₹45,000)</option>
-      <option>Build Professional (From ₹75,000)</option>
-      <option>Build + AMC Retainer</option>
-    </optgroup>
-    <optgroup label="— Other —">
-      <option>Bespoke project</option>
-      <option>Something else / Not sure — book a discovery call</option>
-    </optgroup>
+    <option value="">Choose a service</option>
+    <option>Excel Automation / Altorz Ribbon</option>
+    <option>MIS Autopilot (Power BI + AI reporting)</option>
+    <option>Lead-to-Order Autopilot</option>
+    <option>Web Application (DSR, FieldOps or custom)</option>
+    <option>Dashboards / one-off Excel project</option>
+    <option>Not sure yet, let's talk</option>
   </select>
 </div>
           <div class="form-row">
@@ -967,10 +955,10 @@ function renderContact() {
           </div>
           <button type="submit" class="form-submit">Send project brief ${Icons.send}</button>
           <button type="button" id="copyEmailBtn" style="background:none;border:none;color:#A0A2A8;font-size:13px;padding:12px 0;cursor:pointer;text-decoration:underline;font-family:inherit;display:block;margin:8px auto 0;">Prefer email? Copy krish@altorz.com</button>
-          <p class="form-note">Replies within 4 hours during business days · Mon–Sat, 6:30pm–11pm IST · Sun, 10am–8pm IST</p>
+          <p class="form-note">I reply within one working day · Calls Mon–Sat, 9:00–9:40 am and 6:00–7:30 pm IST</p>
           <div class="form-success" id="formSuccess">
             <h4>Got it. Talk soon.</h4>
-            <p>Your message is in. I'll reply within 4 business hours.</p>
+            <p>Your message is in. I'll reply within one working day.</p>
           </div>
         </form>
       </div>
@@ -1017,7 +1005,7 @@ function renderFooter() {
       <div class="footer-top">
         <div>
           <div class="footer-brand-title">${p.name}</div>
-          <p class="footer-brand-desc">${p.title}. Building reporting systems for Businesses — Automated Excel Systems through the Altorz Ribbon™, and Custom Web Applications hosted on your domain.</p>
+          <p class="footer-brand-desc">${p.title}. Reporting and workflow systems for Indian businesses: Excel automation, Power BI reporting, sales automation and custom web applications.</p>
           <div style="display:flex;gap:12px;">
             <a href="tel:${p.contact.phone.replace(/[^+0-9]/g, '')}" class="contact-channel-icon" style="width:36px;height:36px;">${Icons.phone}</a>
             <a href="${p.contact.whatsapp}" target="_blank" rel="noopener" class="contact-channel-icon" style="width:36px;height:36px;">${Icons.whatsapp}</a>
@@ -1026,21 +1014,18 @@ function renderFooter() {
           </div>
         </div>
         <div class="footer-col">
-  <h5>Navigate</h5>
-  <ul>
-  <li><a href="#webApps">Services</a></li>
-  <li><a href="/mis-autopilot.html">MIS Autopilot</a></li>
-  <li><a href="#services">Capabilities</a></li>
-  <li><a href="#work">Reference Builds</a></li>
-  <li><a href="#process">Process</a></li>
-  <li><a href="#pricing">Offers</a></li>
-  <li><a href="#faq">FAQ</a></li>
-</ul>
-</div>
-        <div class="footer-col">
-          <h5>Capabilities</h5>
+          <h5>Services</h5>
           <ul>
-            ${DATA.services.services.slice(0, 6).map(s => `<li><a href="#services">${s.title}</a></li>`).join('')}
+            ${SERVICES_MENU.map(m => `<li><a href="${m.href}">${m.title}</a></li>`).join('')}
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="/reference-builds.html">Reference Builds</a></li>
+            <li><a href="/fieldops/" target="_blank" rel="noopener">FieldOps live demo</a></li>
+            <li><a href="/about.html">About Altorz</a></li>
+            <li><a href="/contact.html">Contact &amp; FAQ</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1118,6 +1103,11 @@ function openModal(projectId) {
           <h4>What's a Web Application (Web App)?</h4>
           <p>Software built FOR your business, opened in a browser on any device — phone, tablet, laptop. Hosted on your own domain, branded for your company, and owned by you forever. Not SaaS you rent. Not a mobile app from the Play Store. One-time build cost, zero per-user fees, and the workflow matches how your team actually works — not the other way around.</p>
         </div>
+      ` : project.category === 'power-bi' ? `
+        <div class="modal-ribbon-explainer">
+          <h4>What's MIS Autopilot?</h4>
+          <p>Your monthly sales and collections MIS, built from raw Tally or ERP exports and emailed to the owner as a Power BI PDF with a plain-English summary. The AI writes the words, the data model calculates every number, and nothing is sent until a person approves it.</p>
+        </div>
       ` : `
         <div class="modal-ribbon-explainer">
           <h4>What's the Altorz Ribbon™?</h4>
@@ -1126,8 +1116,8 @@ function openModal(projectId) {
       `}
 
       <div class="modal-cta">
-        <a href="#contact" class="btn btn-primary" id="modalContact">Discuss a similar build ${Icons.arrow}</a>
-        ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank" class="btn btn-secondary">View live demo ${Icons.external}</a>` : ''}
+        <a href="/contact.html" class="btn btn-primary" id="modalContact">Discuss a similar build ${Icons.arrow}</a>
+        ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank" rel="noopener" class="btn btn-secondary">${project.category === 'power-bi' ? 'See how it works' : 'View live demo'} ${Icons.external}</a>` : ''}
       </div>
     </div>`;
   document.getElementById('modalOverlay').classList.add('open');
@@ -1167,30 +1157,198 @@ function initModalEsc() {
     if (e.target.id === 'modalOverlay') closeModal();
   });
 }
+// ============ RENDER: HOME / SERVICE CARDS ============
+const SERVICE_CARDS = [
+  { num: '01', href: '/excel-automation.html', title: 'Excel Automation', tag: 'Excel your team already knows, without the manual work.',
+    text: 'Dashboards, MIS, financial models, VBA and Power Query, delivered inside a custom Excel tab built for your business.',
+    points: ['Dashboards & MIS reports', 'VBA & Power Query automation', 'The Altorz Ribbon™: your own Excel tab'] },
+  { num: '02', href: '/mis-autopilot.html', title: 'MIS Autopilot', tag: 'Monthly sales & collections MIS, built and emailed.',
+    text: 'Raw Tally or ERP exports in. A Power BI dashboard, a plain-English owner summary and a PDF email out.',
+    points: ['Sales vs target, collections, ageing', 'AI writes words, the model does the numbers', 'Nothing sent without your approval'] },
+  { num: '03', href: '/lead-to-order.html', title: 'Lead-to-Order Autopilot', tag: 'Every enquiry answered with a priced quote.',
+    text: 'Enquiries are read, priced from your own price list, approved by your rep and followed up, automatically.',
+    points: ['Reads English and Hinglish enquiries', 'Quote priced from your price list', 'Follow-up reminders, nothing forgotten'] },
+  { num: '04', href: '/web-applications.html', title: 'Web Applications', tag: 'Apps built around how your team works.',
+    text: 'Mobile-first apps for field teams, branches and offices. Opened in a browser, owned by you, no per-user fees.',
+    points: ['DSR: daily field reporting', 'FieldOps: GPS check-in & work logs', 'Live demo you can try today'] }
+];
+function renderServiceCards() {
+  const el = document.getElementById('svcCards');
+  const head = el.dataset.head !== 'off' ? `
+      <div class="section-header reveal">
+        <span class="eyebrow"><span class="dot"></span>Services</span>
+        <h2 class="section-title">Four ways Altorz <em>takes work off your team.</em></h2>
+        <p class="section-subtitle">Pick the one that matches your biggest headache. Each page shows exactly how it works, with demos on fictional data.</p>
+      </div>` : '';
+  el.innerHTML = `
+    <div class="container">${head}
+      <div class="svc-grid">
+        ${SERVICE_CARDS.map(c => `
+          <a href="${c.href}" class="svc-card reveal">
+            <div class="svc-num">SERVICE ${c.num}</div>
+            <h3>${c.title}</h3>
+            <div class="tag">${c.tag}</div>
+            <p>${c.text}</p>
+            <ul>${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+            <span class="go">Explore ${Icons.arrow}</span>
+          </a>`).join('')}
+      </div>
+    </div>`;
+}
+// ============ RENDER: HOME / PROOF TILES ============
+function renderProof() {
+  const tiles = [
+    { href: '/fieldops/', ext: true, img: 'assets/images/fieldops/fieldops-01-today-map.jpg', k: 'Live demo · Web App', t: 'FieldOps for a CA firm', p: 'GPS check-ins, work logs, compliance and documents in one app. Log in with a demo PIN and click around.' },
+    { href: '/mis-autopilot.html', img: 'assets/images/mis/mis-03-dashboard.jpg', k: 'Demo build · Power BI + AI', t: 'MIS Autopilot', p: 'A distributor\'s monthly MIS, refreshed in one click and emailed to the owner after approval.' },
+    { href: '/reference-builds.html', img: 'assets/images/Executive_Financial_KPI_Dashboard2.png', k: `${DATA.projects.projects.length} builds · Library`, t: 'Reference builds', p: 'Dashboards, Excel tools and apps you can open one by one.' }
+  ];
+  document.getElementById('proof').innerHTML = `
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow"><span class="dot"></span>See it working</span>
+        <h2 class="section-title">Don't take my word for it. <em>Click through.</em></h2>
+        <p class="section-subtitle">Every demo runs on fictional data, so you can see the real thing without anyone's numbers on display.</p>
+      </div>
+      <div class="proof-grid">
+        ${tiles.map(t => `
+          <a href="${t.href}" class="proof-tile reveal"${t.ext ? ' target="_blank" rel="noopener"' : ''}>
+            <div class="proof-img"><img src="${t.img}" alt="${t.t}" loading="lazy"></div>
+            <div class="proof-body"><div class="k">${t.k}</div><h3>${t.t}</h3><p>${t.p}</p></div>
+          </a>`).join('')}
+      </div>
+    </div>`;
+}
+// ============ RENDER: HOME / MINI STEPS ============
+function renderMiniSteps() {
+  const steps = [
+    { n: '01', t: 'Free discovery call', p: 'You show me how the work is done today. I tell you honestly what I would change, or if it isn\'t a fit.', s: '30 min · Free' },
+    { n: '02', t: 'Written scope', p: 'Modules, screens, timeline and a fixed quote, agreed in writing before any build starts.', s: 'Fixed by scope' },
+    { n: '03', t: 'Build with weekly demos', p: 'You see progress every week and can redirect early. Built and checked on your real data.', s: 'Weekly check-ins' },
+    { n: '04', t: 'Handover & support', p: 'Training, written SOPs and a support window, so your team can run it without me.', s: '30–45 days support' }
+  ];
+  document.getElementById('miniSteps').innerHTML = `
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow"><span class="dot"></span>How we work</span>
+        <h2 class="section-title">Four steps. <em>No surprises.</em></h2>
+      </div>
+      <div class="mini-steps reveal">
+        ${steps.map(s => `<div><div class="n">${s.n}</div><h4>${s.t}</h4><p>${s.p}</p><small>${s.s}</small></div>`).join('')}
+      </div>
+    </div>`;
+}
+// ============ RENDER: CTA BAND ============
+function renderCtaBand() {
+  const el = document.getElementById('ctaBand');
+  const p = DATA.profile;
+  const title = el.dataset.title || 'Not sure which one fits? <em>Start with a call.</em>';
+  const text = el.dataset.text || 'Show me how the work is done today, even a screenshot helps. You\'ll know in one call whether Altorz can fix it.';
+  el.innerHTML = `
+    <div class="container">
+      <div class="cta-band reveal">
+        <div><h2>${title}</h2><p>${text}</p></div>
+        <div class="actions">
+          <a href="${p.contact.calendly}" target="_blank" rel="noopener" class="btn btn-primary">Book a free call ${Icons.arrow}</a>
+          <a href="${p.contact.whatsapp}" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp me</a>
+          <a href="/contact.html" class="small">All contact options &rarr;</a>
+        </div>
+      </div>
+    </div>`;
+}
+// ============ RENDER: EXPLORER (tabs) ============
+function renderExplorer(elId, data) {
+  const el = document.getElementById(elId);
+  el.innerHTML = `
+    <div class="pg-tabs reveal">
+      <div class="pg-tablist" role="tablist">
+        ${data.map((d, i) => `<button class="pg-tab${i === 0 ? ' active' : ''}" data-i="${i}" role="tab"><span>${String(i + 1).padStart(2, '0')}</span>${d.team}</button>`).join('')}
+      </div>
+      <div>
+        <div class="pg-mob-select"><select class="form-select" aria-label="Choose a team">${data.map((d, i) => `<option value="${i}">${d.team}</option>`).join('')}</select></div>
+        ${data.map((d, i) => `
+          <div class="pg-panel${i === 0 ? ' active' : ''}" data-i="${i}">
+            <h3>${d.team}</h3>
+            <div class="pg-pain"><strong>Daily pain:</strong> ${d.pain}</div>
+            <ul class="pg-feats">${d.items.map(f => `<li>${f}</li>`).join('')}</ul>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  const show = i => {
+    el.querySelectorAll('.pg-tab').forEach(t => t.classList.toggle('active', t.dataset.i == i));
+    el.querySelectorAll('.pg-panel').forEach(p => p.classList.toggle('active', p.dataset.i == i));
+    el.querySelector('select').value = i;
+  };
+  el.querySelectorAll('.pg-tab').forEach(t => t.addEventListener('click', () => show(t.dataset.i)));
+  el.querySelector('select').addEventListener('change', e => show(e.target.value));
+}
+const RIBBON_TEAMS = [
+  { team: 'Accounting & Finance', pain: 'Manual journal entries, reconciliation, INR formatting, P&L prep, tax calculations.',
+    items: ['Auto-format numbers to INR lakhs/crores in one click', 'Journal entry validator (debit = credit check)', 'Bank reconciliation matcher (flags unmatched transactions)', 'GST calculator (CGST/SGST/IGST split)', 'GST number validation', 'TDS rate applicator by vendor category', 'Bracket-negative normaliser for Tally exports', 'Month-end close checklist', 'Trial balance formatter', 'Ageing report generator (0–30 / 31–60 / 61–90 / 90+ days)', 'Auto P&L summary from raw ledger data', 'Variance highlighter (budget vs actual, % deviation)', 'Duplicate invoice detector'] },
+  { team: 'Sales & CRM', pain: 'Cleaning CRM exports, tracking leads, pipeline reporting, follow-up scheduling.',
+    items: ['Lead status normaliser (Hot / Warm / Cold)', 'Phone number formatter (+91 Indian format)', 'Email validator and cleaner', 'Duplicate lead remover', 'Pipeline stage tracker (colour-coded by stage)', 'Follow-up date calculator (N days from last contact)', 'Territory / region tagger from PIN code', 'Revenue forecast auto-calculator', 'Won / lost ratio dashboard generator', 'One-click CRM export cleaner', 'Contact de-duplication by email + phone', 'Sales rep performance summary builder'] },
+  { team: 'HR & Payroll', pain: 'Employee data clean-up, attendance processing, payroll calculations, compliance reporting.',
+    items: ['Employee ID validator and formatter', 'Date of joining formatter (DD/MM/YYYY)', 'Full name splitter (first / middle / last)', 'Gender normaliser', 'PF / ESIC eligibility check by salary threshold', 'Attendance percentage calculator', 'Leave balance auto-updater', 'Payslip template auto-filler from master data', 'Headcount summary by department / location', 'Attrition rate calculator', 'New-joiner onboarding checklist tracker', 'Probation end-date calculator', 'Salary increment applier (% or flat across a selection)'] },
+  { team: 'Manufacturing & Production', pain: 'Bill of materials, production tracking, inventory mismatch, supplier data.',
+    items: ['BOM cleaner and standardiser', 'Item code formatter (fixed length, prefix / suffix rules)', 'Unit of measure normaliser (KG / Kg / kg → "KG")', 'Production vs target variance highlighter', 'Batch number validator', 'Machine downtime logger and summariser', 'Rejection rate by line / shift', 'Raw material consumption tracker', 'Supplier code standardiser', 'Expiry date validator for raw materials', 'Shift-wise output summary', 'Scrap percentage calculator'] },
+  { team: 'Logistics & Supply Chain', pain: 'Address data, shipment tracking, delivery failure analysis, freight cost allocation.',
+    items: ['PIN code validator and state auto-tagger', 'Address splitter (house no. / street / city / state)', 'Delivery status normaliser (Delivered / Pending / RTO)', 'Shipment weight to freight cost calculator', 'Transit time calculator (dispatch to delivery)', 'Carrier-wise performance summary', 'RTO (return to origin) rate tracker', 'COD reconciliation matcher', 'Zone classifier from PIN code (Metro / Tier 1 / 2 / 3)', 'Overdue shipment highlighter', 'Multi-city dispatch consolidator'] },
+  { team: 'Healthcare & Pharma', pain: 'Patient data, prescription records, batch compliance, drug expiry tracking.',
+    items: ['Patient ID formatter and validator', 'Drug batch number validator', 'Expiry checker (expired / expiring in 30, 60, 90 days)', 'Dosage unit normaliser (mg / MG / Mg → "mg")', 'Doctor registration number validator', 'Prescription date formatter', 'Insurance claim status normaliser', 'IPD / OPD categoriser', 'Medicine name de-duplicator (brand vs generic)', 'Compliance report generator', 'Stock reorder level highlighter'] },
+  { team: 'Real Estate & Construction', pain: 'Project costing, material tracking, contractor billing, payment schedules.',
+    items: ['Project cost vs budget variance tracker', 'Contractor bill validator (milestone vs payment)', 'Material quantity formatter and unit standardiser', 'Payment due date calculator and highlighter', 'Completion % tracker by project phase', 'BOQ (bill of quantities) formatter', 'Area converter (sq. ft / sq. m / sq. yard)', 'Site-wise expense consolidator', 'Retention amount calculator', 'Sub-contractor work order summariser', 'Snagging list tracker (punch list status)'] },
+  { team: 'Education & Training', pain: 'Student data, marks processing, attendance, fee tracking, report cards.',
+    items: ['Student roll number formatter', 'Marks to grade converter (your grading scale)', 'Attendance % calculator and defaulter highlighter', 'Fee status tracker (paid / pending / overdue)', 'Class / section assignment sorter', 'Parent contact number formatter', 'Result sheet generator from raw marks', 'Toppers list extractor', 'Pass / fail status applier (your threshold)', 'Academic year date calculator', 'Student ID card data formatter'] },
+  { team: 'Marketing & Digital', pain: 'Campaign data clean-up, lead quality scoring, UTM tracking, report automation.',
+    items: ['UTM parameter extractor from URLs', 'Campaign name standardiser (naming convention)', 'Lead source normaliser (Google / google / GOOGLE → "Google")', 'Email open rate / CTR calculator', 'A/B test result significance checker', 'Campaign ROI calculator (spend vs revenue)', 'Social media handle formatter', 'Keyword list de-duplicator', 'Ad spend tracker (actual vs planned)', 'Monthly campaign performance dashboard', 'Influencer contact list cleaner'] },
+  { team: 'Banking, NBFC & Lending', pain: 'Loan data, KYC validation, EMI calculation, NPA tracking, disbursement records.',
+    items: ['PAN format validator (AAAAA0000A)', 'Aadhaar format validator (12 digits)', 'EMI calculator (principal / rate / tenure)', 'Loan account number formatter', 'NPA classifier by DPD (days past due)', 'Disbursement date formatter', 'CIBIL score range categoriser', 'KYC expiry date highlighter', 'Collection efficiency calculator', 'Bounce rate tracker by product / region', 'Prepayment penalty calculator'] },
+  { team: 'Retail & E-commerce', pain: 'Product catalogue, pricing, inventory, order processing, returns.',
+    items: ['SKU code formatter and validator', 'Product category normaliser', 'Markdown calculator (MRP vs selling price % off)', 'Reorder level highlighter (stock below minimum)', 'Return reason categoriser', 'Order status normaliser (shipped / dispatched / in transit)', 'Margin calculator (cost vs selling price)', 'Slow-moving stock flag (no movement in 60 / 90 days)', 'Channel-wise sales consolidator (Amazon / Flipkart / own site)', 'GST rate applier by HSN code', 'Dead stock identifier and report'] },
+  { team: 'Operations / MIS (any industry)', pain: 'Consolidating reports from many teams and sources into management dashboards.',
+    items: ['Multi-sheet consolidator (stack all branches into one)', 'One-click sheet index with hyperlinks', 'Data quality score generator', 'KPI dashboard builder (RAG status)', 'Cross-team report merger by a common key', 'Outlier detector across numeric columns', 'Weekly / monthly MIS auto-formatter', 'Pivot table builder with a standard layout', 'Report distribution list manager', 'Scheduled auto-save with timestamped versions', 'Master vs transaction data reconciler'] }
+];
+const WEBAPP_IDEAS = [
+  { team: 'Field Sales & Distribution', pain: 'Reps report visits on WhatsApp, managers chase updates, and nobody knows which dealer was actually visited.',
+    items: ['Daily visit reports from the phone', 'GPS check-in with selfie at the dealer', 'Order booking from the field', 'Beat / route plan per rep', 'Dealer stock and scheme reporting', 'Follow-up reminders for next visit', 'Rep leaderboard and target tracker', 'Manager dashboard: who visited whom, today'] },
+  { team: 'CA & Professional Firms', pain: 'GST / TDS due dates on a whiteboard, staff at client offices with no daily record, documents chased on WhatsApp.',
+    items: ['Client compliance tracker with due-date alerts', 'Staff check-in at the client\'s office (GPS)', 'Daily work log per staff member and client', 'Pending documents list per client', 'One-tap WhatsApp reminder for missing documents', 'Partner\'s daily view of the whole team', 'Hours per client for billing', 'Role-based access: partner, manager, staff'] },
+  { team: 'Manufacturing Plants', pain: 'Shift data on paper, downtime noticed late, approvals stuck in someone\'s inbox.',
+    items: ['Shift-wise production entry', 'Machine downtime log with reasons', 'Quality checks and rejection entry', 'Maintenance tickets for breakdowns', 'Raw material requests and approvals', 'Dispatch and loading status', 'Plant head\'s live dashboard', 'Supervisor checklists with photos'] },
+  { team: 'Service & Maintenance', pain: 'Complaints logged in a notebook, technicians assigned by phone call, no proof the job was done.',
+    items: ['Complaint ticket intake (staff or customer)', 'Technician assignment on their phone', 'Job proof: photo + GPS + customer sign-off', 'SLA timers and overdue alerts', 'Spare parts used per job', 'AMC contract renewal reminders', 'Customer history in one place', 'Technician performance summary'] },
+  { team: 'Multi-branch Retail & Wholesale', pain: 'Every branch sends numbers in its own format, and the owner sees them a day late.',
+    items: ['Daily branch sales and cash entry', 'Stock transfer requests between branches', 'Branch expense submission with bill photos', 'Owner\'s live all-branch dashboard', 'Branch-wise target vs actual', 'Low-stock alerts per branch', 'Role-based views: branch vs head office', 'Daily closing checklist'] },
+  { team: 'Real Estate & Construction', pain: 'Site progress shared as random photos, material requests by phone, contractor bills checked by hand.',
+    items: ['Site progress updates with photos', 'Labour attendance at site', 'Material requests and approvals', 'Contractor bills vs milestones', 'Snag / punch list tracker', 'Site-wise expense log', 'Customer booking and payment schedule', 'Project owner\'s dashboard'] },
+  { team: 'Logistics & Transport', pain: 'Trip details in registers, PODs lost, vehicle documents expiring without notice.',
+    items: ['Digital trip sheets', 'Driver check-in and trip start / end', 'Proof of delivery photo upload', 'Fuel and trip expense log', 'Pending POD list by customer', 'Vehicle document expiry alerts', 'Vehicle-wise cost per trip', 'Dispatch team dashboard'] },
+  { team: 'Healthcare & Pharma', pain: 'Medical reps\' visits unverified, stock expiries spotted too late, follow-ups forgotten.',
+    items: ['Medical rep visit reporting with GPS', 'Doctor / chemist call planning', 'Sample and stock issue tracking', 'Batch and expiry alerts', 'Patient follow-up register (clinics)', 'Lab sample tracking', 'Branch / territory dashboards', 'Role-based access'] },
+  { team: 'Education & Training', pain: 'Admission enquiries in notebooks, fee follow-ups missed, staff activity invisible.',
+    items: ['Admission enquiry tracker', 'Fee follow-up list with reminders', 'Student attendance from the phone', 'Teacher / staff daily logs', 'Parent communication log', 'Batch and timetable management', 'Management dashboard', 'Certificates and document requests'] },
+  { team: 'HR & Admin (any business)', pain: 'Leave requests on WhatsApp, expense bills in a drawer, approvals with no record.',
+    items: ['Leave requests and approvals', 'Expense claims with bill photos', 'Purchase order approvals', 'Company asset tracker', 'New-joiner onboarding checklist', 'Announcements and circulars', 'Employee directory', 'Audit trail for every approval'] }
+];
 // ============ BOOT ============
+const RENDERERS = [
+  ['hero', renderHero], ['trustStrip', renderTrustStrip], ['svcCards', renderServiceCards],
+  ['proof', renderProof], ['miniSteps', renderMiniSteps], ['about', renderAbout],
+  ['services', renderServices], ['webApps', renderWebApps], ['webAppExplainer', renderWebAppExplainer],
+  ['work', renderPortfolio], ['featured', renderFeatured], ['etlDemo', renderEtlDemo],
+  ['dsrDemo', renderDsrDemo], ['skills', renderSkills], ['process', renderProcess],
+  ['whyMe', renderWhyMe], ['testimonials', renderTestimonials], ['faq', renderFaq],
+  ['contact', renderContact], ['ribbonExplorer', () => renderExplorer('ribbonExplorer', RIBBON_TEAMS)],
+  ['webAppExplorer', () => renderExplorer('webAppExplorer', WEBAPP_IDEAS)], ['ctaBand', renderCtaBand]
+];
 async function boot() {
   await loadData();
   renderNav();
-  renderHero();
-  renderTrustStrip();
-  renderAbout();
-  renderServices();
-  renderWebApps();
-  renderWebAppExplainer();
-  renderPortfolio();
-  renderFeatured();
-  renderEtlDemo();
-  renderDsrDemo();
-  renderSkills();
-  renderProcess();
-  renderWhyMe();
-  renderTestimonials();
-  renderPricing();
-  renderFaq();
-  renderContact();
+  RENDERERS.forEach(([id, fn]) => { if (document.getElementById(id)) fn(); });
   renderFooter();
   initScrollReveal();
   initNavScroll();
-  initModalEsc();
+  if (document.getElementById('modalOverlay')) initModalEsc();
+  const hash = location.hash && document.querySelector(location.hash);
+  if (hash) setTimeout(() => hash.scrollIntoView(), 50);
 }
 boot();

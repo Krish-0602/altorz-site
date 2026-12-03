@@ -1,5 +1,5 @@
 {
-    "process": [
+  "process": [
     {
       "step": "01",
       "title": "Discovery",
@@ -46,39 +46,104 @@
   "skills": [
     {
       "category": "Core Excel",
-      "items": ["Advanced Formulas", "Array Formulas", "Lambda Functions", "Dynamic Arrays", "Conditional Formatting", "Data Validation"]
+      "items": [
+        "Advanced Formulas",
+        "Array Formulas",
+        "Lambda Functions",
+        "Dynamic Arrays",
+        "Conditional Formatting",
+        "Data Validation"
+      ]
     },
     {
       "category": "Data Engineering",
-      "items": ["Power Query (M)", "Power Pivot", "DAX", "Data Modeling", "ETL Pipelines", "Multi-source Merging"]
+      "items": [
+        "Power Query (M)",
+        "Power Pivot",
+        "DAX",
+        "Data Modeling",
+        "ETL Pipelines",
+        "Multi-source Merging"
+      ]
     },
     {
       "category": "Automation",
-      "items": ["VBA", "Macros", "User Forms", "Ribbon Add-ins", "Email Automation", "PDF Generation", "Workflow Automation"]
+      "items": [
+        "VBA",
+        "Macros",
+        "User Forms",
+        "Ribbon Add-ins",
+        "Email Automation",
+        "PDF Generation",
+        "Workflow Automation"
+      ]
     },
     {
       "category": "Visualization",
-      "items": ["Dashboard Design", "Pivot Charts", "Sparklines", "Waterfall Charts", "Gantt Charts", "Heatmaps"]
+      "items": [
+        "Dashboard Design",
+        "Pivot Charts",
+        "Sparklines",
+        "Waterfall Charts",
+        "Gantt Charts",
+        "Heatmaps"
+      ]
     },
     {
       "category": "Business Intelligence",
-      "items": ["KPI Design", "MIS Reporting", "Financial Modeling", "Scenario Analysis", "Forecasting", "Variance Analysis", "Cohort Analysis"]
+      "items": [
+        "KPI Design",
+        "MIS Reporting",
+        "Financial Modeling",
+        "Scenario Analysis",
+        "Forecasting",
+        "Variance Analysis",
+        "Cohort Analysis"
+      ]
     },
     {
       "category": "Domain Expertise",
-      "items": ["Finance & Accounting", "Sales Ops", "HR Analytics", "Supply Chain", "CRM Systems", "Marketing Analytics"]
+      "items": [
+        "Finance & Accounting",
+        "Sales Ops",
+        "HR Analytics",
+        "Supply Chain",
+        "CRM Systems",
+        "Marketing Analytics"
+      ]
     },
     {
       "category": "Web App Frontend",
-      "items": ["React", "TypeScript", "Tailwind CSS", "Chart.js", "Mobile-First Responsive", "Progressive Web Apps"]
+      "items": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Chart.js",
+        "Mobile-First Responsive",
+        "Progressive Web Apps"
+      ]
     },
     {
       "category": "Web App Backend",
-      "items": ["Supabase", "PostgreSQL", "Row-Level Security", "REST APIs", "Real-time Subscriptions", "File Storage"]
+      "items": [
+        "Supabase",
+        "PostgreSQL",
+        "Row-Level Security",
+        "REST APIs",
+        "Real-time Subscriptions",
+        "File Storage"
+      ]
     },
     {
       "category": "Hosting & Deploy",
-      "items": ["Vercel", "Netlify", "GitHub", "CI/CD Pipelines", "Custom Domains", "SSL/HTTPS"]
+      "items": [
+        "Vercel",
+        "Netlify",
+        "GitHub",
+        "CI/CD Pipelines",
+        "Custom Domains",
+        "SSL/HTTPS"
+      ]
     }
   ],
   "whyMe": [
@@ -110,7 +175,7 @@
     {
       "icon": "chat",
       "title": "Responsive, available, human",
-      "description": "Replies under 4 hours during business days. Direct WhatsApp line to me, not a support ticket queue. Weekly check-ins. No ghosting, no surprises, no excuses."
+      "description": "Replies within one working day. A direct WhatsApp line to me, not a support ticket queue. Weekly check-ins during every build. No ghosting, no surprises."
     },
     {
       "icon": "star",
@@ -124,7 +189,7 @@
     }
   ],
   "pricing": {
-    "showSection": true,
+    "showSection": false,
     "note": "Pricing is indicative. Final pricing depends on scope, complexity, data sources, and timeline. Every project receives a written proposal after a discovery call and before work begins.",
     "tiers": [
       {
@@ -212,7 +277,7 @@
   "faqs": [
     {
       "q": "How do you usually price projects?",
-      "a": "Fixed price by scope, not hourly. After a 30-min discovery call I send a written proposal with deliverables, timeline, and price. You approve before any work starts."
+      "a": "Fixed price by scope, never hourly. Every project is different, so there is no price list. After a free discovery call I send a written proposal with deliverables, timeline and price. You approve it before any work starts."
     },
     {
       "q": "What industries does Altorz serve?",
@@ -223,8 +288,12 @@
       "a": "A dedicated tab — named after your business — installed directly inside Excel. Every automation your team needs is one click away, organised exactly how you work. No hunting through files. No broken macros. Just a clean, permanent interface your team will actually use."
     },
     {
+      "q": "Which service should I start with?",
+      "a": "Start with the one that removes your biggest weekly headache. If your team lives in Excel, start with Excel Automation or MIS Autopilot. If enquiries slip through, Lead-to-Order Autopilot. If your team is out in the field or across branches, a Web Application. Not sure? That is exactly what the free discovery call is for."
+    },
+    {
       "q": "What's your typical turnaround time?",
-      "a": "Templates and Data cleaning: 2-5 days. Dashboards: 2-3 weeks. Full systems and financial models: 3-4 weeks. AMC Retainer: work begins within 48 hours of signup. Rush delivery available at +25%."
+      "a": "Templates and Data cleaning: 2-5 days. Dashboards: 2-3 weeks. Full systems and financial models: 3-4 weeks. AMC Retainer: work begins within 48 hours of signup."
     },
     {
       "q": "Will you sign an NDA?",
@@ -245,6 +314,10 @@
     {
       "q": "Can you upgrade an existing spreadsheet instead of starting fresh?",
       "a": "Often — but not always. I'll review what you have and recommend honestly. Sometimes rebuilding is cheaper than patching a broken foundation."
+    },
+    {
+      "q": "When can we talk?",
+      "a": "Calls run on weekday mornings before 10 am, weekday evenings from 6 pm, and on Saturdays. Book a slot on the calendar, or send a WhatsApp and I'll reply with times."
     }
   ]
 }
