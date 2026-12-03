@@ -59,3 +59,14 @@ a { color: #C9FF5B; }
 #toast.good { display: block; background: #1E3A1E; color: #B9F6B9; }
 #toast.bad { display: block; background: #3A1E1E; color: #FFB4B4; }
 #toast.info { display: block; background: #1E2A3A; color: #B4D4FF; }
+
+.panel { display: none; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 14px; }
+label.check { display: flex; gap: 10px; align-items: center; color: #F2F2F2; font-size: 14px; margin: 0 0 12px; }
+label.check input { width: 20px; height: 20px; }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: #1C1F27; }
+.pinbox { font-family: monospace; font-size: 15px; letter-spacing: 2px; }
+.tabs { overflow-x: auto; }
+.tab { white-space: nowrap; }
+@media (max-width: 520px) { #who { display: none; } .tabs { top: 58px; } }

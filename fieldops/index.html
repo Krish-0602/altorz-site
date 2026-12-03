@@ -19,7 +19,10 @@
       <div class="logo"><span class="brand">Altorz</span> FieldOps</div>
       <div class="small" id="firm">Demo firm · fictional data</div>
     </div>
-    <button class="ghost sm" id="logoutBtn" onclick="logout()" style="display:none">Log out</button>
+    <div class="row">
+      <span class="small" id="who"></span>
+      <button class="ghost sm" id="logoutBtn" onclick="logout()" style="display:none">Log out</button>
+    </div>
   </header>
 
   <!-- LOGIN -->
@@ -28,61 +31,56 @@
       <h2>Log in</h2>
       <label for="pin">Your PIN</label>
       <input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
-      <button class="primary" onclick="login()">Log in</button>
-      <p class="small">Staff see check-in and work log. The owner sees the dashboard.</p>
+      <button class="primary" id="loginBtn" onclick="login()">Log in</button>
+      <p class="small">Staff see their own check-ins and work log. Managers and the owner also see the firm dashboard.</p>
     </div>
     <div class="card narrow small">
-      Demo PINs: staff 1101 to 1106, owner 9999.
+      Demo PINs: owner 9999 · manager 1101 (Rohan) · staff 1102 to 1106.
     </div>
   </main>
 
-  <!-- STAFF -->
-  <main id="vStaff" class="view" style="display:none">
-    <div class="card" id="consentCard" style="display:none">
-      <h2>Before you start</h2>
-      <p>When you check in, this app records your location and a selfie, only at that moment, to confirm the client visit. Nothing is tracked in the background.</p>
-      <button class="primary" onclick="acceptConsent()">I understand</button>
-    </div>
+  <!-- APP -->
+  <main id="vApp" class="view" style="display:none">
+    <nav class="tabs" id="tabs"></nav>
 
-    <div class="card" id="visitCard">
-      <div id="hello" class="hello"></div>
-      <div id="inBox">
-        <label for="client">Client</label>
-        <select id="client"></select>
-        <label for="selfie">Selfie at the client's office</label>
-        <input id="selfie" type="file" accept="image/*" capture="user">
-        <button class="primary" onclick="checkIn()">Check in</button>
+    <!-- My day (staff + manager) -->
+    <section id="pMy" class="panel">
+      <div class="card" id="consentCard" style="display:none">
+        <h2>Before you start</h2>
+        <p>When you check in, this app records your location and a selfie, only at that moment, to confirm the client visit. Nothing is tracked in the background.</p>
+        <button class="primary" onclick="acceptConsent()">I understand</button>
       </div>
-      <div id="outBox" style="display:none">
-        <p id="openTxt" class="big"></p>
-        <button class="warn" onclick="checkOut()">Check out</button>
+      <div class="card" id="visitCard">
+        <div id="hello" class="hello"></div>
+        <div id="inBox">
+          <label for="client">Client</label>
+          <select id="client"></select>
+          <label for="selfie">Selfie at the client's office</label>
+          <input id="selfie" type="file" accept="image/*" capture="user">
+          <button class="primary" onclick="checkIn()">Check in</button>
+        </div>
+        <div id="outBox" style="display:none">
+          <p id="openTxt" class="big"></p>
+          <button class="warn" onclick="checkOut()">Check out</button>
+        </div>
       </div>
-    </div>
+      <div class="card">
+        <h2>Today's work log</h2>
+        <label for="logClient">Client</label>
+        <select id="logClient"></select>
+        <label for="task">Task</label>
+        <select id="task"></select>
+        <label for="desc">What did you do?</label>
+        <textarea id="desc" rows="3" placeholder="e.g. Vouched October purchase invoices, 120 entries"></textarea>
+        <label for="hours">Hours</label>
+        <input id="hours" type="number" step="0.25" min="0.25" max="12" inputmode="decimal" placeholder="e.g. 2.5">
+        <button class="primary" onclick="saveLog()">Save entry</button>
+        <div id="logs"></div>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2>Today's work log</h2>
-      <label for="logClient">Client</label>
-      <select id="logClient"></select>
-      <label for="task">Task</label>
-      <select id="task"></select>
-      <label for="desc">What did you do?</label>
-      <textarea id="desc" rows="3" placeholder="e.g. Vouched October purchase invoices, 120 entries"></textarea>
-      <label for="hours">Hours</label>
-      <input id="hours" type="number" step="0.25" min="0.25" max="12" inputmode="decimal" placeholder="e.g. 2.5">
-      <button class="primary" onclick="saveLog()">Save entry</button>
-      <div id="logs"></div>
-    </div>
-  </main>
-
-  <!-- OWNER -->
-  <main id="vOwner" class="view" style="display:none">
-    <nav class="tabs">
-      <button id="tToday" class="tab on" onclick="tab('today')">Today</button>
-      <button id="tComp" class="tab" onclick="tab('comp')">Compliance</button>
-      <button id="tDocs" class="tab" onclick="tab('docs')">Documents</button>
-    </nav>
-
-    <section id="pToday">
+    <!-- Today (owner + manager) -->
+    <section id="pToday" class="panel">
       <div class="card row">
         <input id="day" type="date">
         <button class="primary inline" onclick="loadDay()">Show day</button>
@@ -95,22 +93,28 @@
       </div>
       <div class="card">
         <h2>Visits</h2>
+        <p class="small">Tap a visit to see the work done there.</p>
         <div class="tablewrap"><table>
-          <thead><tr><th>Staff</th><th>Client</th><th>In</th><th>Out</th><th>Hours</th><th>Distance</th><th>Status</th><th>Selfie</th></tr></thead>
+          <thead><tr><th>Staff</th><th>Client</th><th>In</th><th>Out</th><th>Hours</th><th>Distance</th><th>Status</th><th>Work logged</th><th>Selfie</th></tr></thead>
           <tbody id="visits"></tbody>
         </table></div>
       </div>
-      <div class="card">
-        <h2>Work logged</h2>
-        <div class="tablewrap"><table class="slim">
-          <thead><tr><th>Staff</th><th>Entries</th><th>Hours</th></tr></thead>
-          <tbody id="dayLogs"></tbody>
+      <div class="card" id="workCard">
+        <h2>Work done</h2>
+        <div class="row filters">
+          <select id="wStaff" onchange="renderWork()"></select>
+          <select id="wClient" onchange="renderWork()"></select>
+        </div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Staff</th><th>Client</th><th>Task</th><th>What was done</th><th>Hours</th></tr></thead>
+          <tbody id="work"></tbody>
         </table></div>
         <p class="small" id="notIn"></p>
       </div>
     </section>
 
-    <section id="pComp" style="display:none">
+    <!-- Compliance (owner + manager) -->
+    <section id="pComp" class="panel">
       <div class="tiles" id="compTiles"></div>
       <div class="card">
         <div class="row filters">
@@ -125,7 +129,8 @@
       </div>
     </section>
 
-    <section id="pDocs" style="display:none">
+    <!-- Documents (owner + manager) -->
+    <section id="pDocs" class="panel">
       <div class="card">
         <h2>Documents pending from clients</h2>
         <div id="docs"></div>
@@ -138,6 +143,68 @@
           <input id="nPeriod" placeholder="Period, e.g. Dec 2026">
           <button class="primary inline" onclick="addDoc()">Add request</button>
         </div>
+      </div>
+    </section>
+
+    <!-- Admin (owner only) -->
+    <section id="pAdmin" class="panel">
+      <div class="card">
+        <h2>Add a client</h2>
+        <div class="grid2">
+          <div><label for="aName">Client name</label><input id="aName" placeholder="e.g. Shree Balaji Traders"></div>
+          <div><label for="aType">Entity type</label>
+            <select id="aType"><option>Pvt Ltd</option><option>LLP</option><option>Partnership</option><option>Proprietorship</option><option>Individual</option><option>Trust</option></select></div>
+          <div><label for="aArea">Area</label><input id="aArea" placeholder="e.g. Andheri (E)"></div>
+          <div><label for="aStaff">Handled by</label><select id="aStaff"></select></div>
+          <div><label for="aLat">Office latitude</label><input id="aLat" inputmode="decimal" placeholder="optional"></div>
+          <div><label for="aLng">Office longitude</label><input id="aLng" inputmode="decimal" placeholder="optional"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="ghost sm" onclick="useMyLocation()">Use my current location</button>
+          <span class="small">Or in Google Maps, right-click the office and copy the two numbers shown.</span>
+        </div>
+        <button class="primary" onclick="addClient()">Add client</button>
+      </div>
+
+      <div class="card">
+        <h2>Clients</h2>
+        <p class="small">Standing at a client's office? Tap "Set location here" to save it.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>ID</th><th>Client</th><th>Area</th><th>Handled by</th><th>Location</th><th></th></tr></thead>
+          <tbody id="aClients"></tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <h2>Add a staff member</h2>
+        <div class="grid2">
+          <div><label for="sName">Name</label><input id="sName" placeholder="e.g. Riya Shah"></div>
+          <div><label for="sRole">Role</label><input id="sRole" placeholder="e.g. Articled Assistant"></div>
+          <div><label for="sAccess">App access</label>
+            <select id="sAccess"><option value="Staff">Staff: own check-ins and work log</option><option value="Manager">Manager: also sees the dashboard</option></select></div>
+        </div>
+        <button class="primary" onclick="addStaff()">Add staff member</button>
+      </div>
+
+      <div class="card">
+        <h2>Staff</h2>
+        <label class="check"><input type="checkbox" id="onlyMine" onchange="toggleOnlyMine()"> Staff see only the clients assigned to them</label>
+        <div class="tablewrap"><table>
+          <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Access</th><th>PIN</th><th>Status</th><th></th></tr></thead>
+          <tbody id="aStaffList"></tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <h2>Add a compliance item</h2>
+        <div class="grid2">
+          <div><label for="cClient">Client</label><select id="cClient"></select></div>
+          <div><label for="cType">Compliance</label><select id="cType"></select></div>
+          <div><label for="cPeriod">Period</label><input id="cPeriod" placeholder="e.g. Dec 2026"></div>
+          <div><label for="cDue">Due date</label><input id="cDue" type="date"></div>
+          <div><label for="cStaff">Handled by</label><select id="cStaff"></select></div>
+        </div>
+        <button class="primary" onclick="addCompliance()">Add compliance item</button>
       </div>
     </section>
   </main>
