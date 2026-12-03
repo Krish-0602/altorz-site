@@ -427,6 +427,14 @@ section {
   display: block;
 }
 
+/* ====== LIVE DEMO SHOTS ====== */
+.demo-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.demo-shots figure { margin: 0; background: #121318; border: 1px solid #1F2027; padding: 12px; }
+.demo-shots figure:first-child { grid-column: 1 / -1; }
+.demo-shots img { width: 100%; display: block; }
+.demo-shots figcaption { font-family: Consolas, monospace; font-size: 12px; color: var(--dim-steel); margin-top: 10px; }
+@media (max-width: 820px) { .demo-shots { grid-template-columns: 1fr; } }
+
 /* ====== FAQ ====== */
 .faq-list {
   display: grid;
@@ -555,7 +563,7 @@ footer .foot-links a:hover { color: var(--signal-lime); }
     </p>
     <div class="cta-row">
       <a href="https://cal.com/altorz/discovery" class="btn btn-primary">Book a Discovery Call →</a>
-      <a href="#case-study" class="btn btn-secondary">See a Live Case Study</a>
+      <a href="#live-demo" class="btn btn-secondary">Try the Live Demo</a>
     </div>
   </div>
 </section>
@@ -805,46 +813,56 @@ footer .foot-links a:hover { color: var(--signal-lime); }
   </div>
 </section>
 
-<!-- ====== CASE STUDY ====== -->
-<section id="case-study">
+<!-- ====== LIVE DEMO ====== -->
+<section id="live-demo">
   <div class="container">
     <div class="case-study">
       <div>
-        <p class="mono">Flagship Build · Live</p>
-        <h3>Daily Reporting System for a Mumbai Paint Manufacturer</h3>
+        <p class="mono">Live Demo · Fictional Data</p>
+        <h3>FieldOps: field staff and compliance tracker for a CA firm</h3>
         <p>
-          A 50-employee paint manufacturer was running daily sales reporting across
-          WhatsApp groups, email forwards, and three Excel files. By month-end,
-          reconciliation ate 2–3 days. Management had zero real-time visibility.
+          A working demo built for a fictional Mumbai CA firm. Staff check in at the
+          client's office with GPS and a selfie, log what they did and for how long,
+          and the partner sees the whole day on one screen. GST and TDS due dates and
+          pending client documents sit in the same app.
         </p>
         <p>
-          We built a mobile-first DSR web app with 16 integrated modules — field
-          reps file reports in under 2 minutes, management sees live dashboards,
-          auth is role-based, and the equivalent SaaS cost would have been
-          ₹5–8 lakhs per year.
+          It runs on the phone like an app, each person sees only what their role
+          allows, and the owner can add new clients, staff and compliance items
+          without touching any code.
         </p>
-        <a href="https://cal.com/altorz/discovery" class="btn btn-primary">See the Full Case Study →</a>
+        <a href="/fieldops/" target="_blank" rel="noopener" class="btn btn-primary">Try the Live Demo →</a>
+        <p style="font-family: Consolas, monospace; font-size: 13px; margin-top: 20px; margin-bottom: 0;">
+          Demo PINs: owner 9999 · manager 1101 · staff 1102 to 1106. All firms, people and figures are fictional.
+        </p>
       </div>
       <div>
         <div class="case-stats">
           <div class="case-stat">
-            <span class="num">₹75k</span>
-            <span class="label">One-time Build Cost</span>
+            <span class="num">200 m</span>
+            <span class="label">GPS check-in radius</span>
           </div>
           <div class="case-stat">
-            <span class="num">4 wks</span>
-            <span class="label">Delivery Timeline</span>
+            <span class="num">3</span>
+            <span class="label">Roles: owner, manager, staff</span>
           </div>
           <div class="case-stat">
-            <span class="num">16</span>
-            <span class="label">Integrated Modules</span>
+            <span class="num">1 link</span>
+            <span class="label">Phone and laptop</span>
           </div>
           <div class="case-stat">
-            <span class="num">&lt;2 min</span>
-            <span class="label">Daily Report Entry</span>
+            <span class="num">Live</span>
+            <span class="label">Overdue and due-soon alerts</span>
           </div>
         </div>
       </div>
+    </div>
+    <div class="demo-shots">
+      <figure><img src="assets/images/fieldops/fieldops-01-today-map.jpg" alt="Owner view: staff checked in today on a map" loading="lazy"><figcaption>Owner view: who checked in where, with flagged check-ins in red</figcaption></figure>
+      <figure><img src="assets/images/fieldops/fieldops-02-visits-flagged.jpg" alt="Visits with distance from client office" loading="lazy"><figcaption>Every visit with time on site and distance from the client's office</figcaption></figure>
+      <figure><img src="assets/images/fieldops/fieldops-03-work-done.jpg" alt="Work done by each staff member at each client" loading="lazy"><figcaption>Exactly what work was done, by whom, at which client</figcaption></figure>
+      <figure><img src="assets/images/fieldops/fieldops-04-compliance.jpg" alt="Compliance tracker with overdue and due-soon items" loading="lazy"><figcaption>GST, TDS and ROC due dates, with overdue items on top</figcaption></figure>
+      <figure><img src="assets/images/fieldops/fieldops-05-documents.jpg" alt="Pending client documents with WhatsApp reminder" loading="lazy"><figcaption>Pending client documents, with a one-tap WhatsApp reminder</figcaption></figure>
     </div>
   </div>
 </section>

@@ -1,5 +1,5 @@
 // Caches the app screens so it opens instantly; data always comes fresh from the server
-var CACHE = 'fieldops-v2';
+var CACHE = 'fieldops-v3';
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
