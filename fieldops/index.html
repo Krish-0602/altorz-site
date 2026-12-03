@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Altorz FieldOps</title>
+<meta name="theme-color" content="#0A0B0F">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <div class="logo"><span class="brand">Altorz</span> FieldOps</div>
+      <div class="small" id="firm">Demo firm · fictional data</div>
+    </div>
+    <button class="ghost sm" id="logoutBtn" onclick="logout()" style="display:none">Log out</button>
+  </header>
+
+  <!-- LOGIN -->
+  <main id="vLogin" class="view">
+    <div class="card narrow">
+      <h2>Log in</h2>
+      <label for="pin">Your PIN</label>
+      <input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+      <button class="primary" onclick="login()">Log in</button>
+      <p class="small">Staff see check-in and work log. The owner sees the dashboard.</p>
+    </div>
+    <div class="card narrow small">
+      Demo PINs: staff 1101 to 1106, owner 9999.
+    </div>
+  </main>
+
+  <!-- STAFF -->
+  <main id="vStaff" class="view" style="display:none">
+    <div class="card" id="consentCard" style="display:none">
+      <h2>Before you start</h2>
+      <p>When you check in, this app records your location and a selfie, only at that moment, to confirm the client visit. Nothing is tracked in the background.</p>
+      <button class="primary" onclick="acceptConsent()">I understand</button>
+    </div>
+
+    <div class="card" id="visitCard">
+      <div id="hello" class="hello"></div>
+      <div id="inBox">
+        <label for="client">Client</label>
+        <select id="client"></select>
+        <label for="selfie">Selfie at the client's office</label>
+        <input id="selfie" type="file" accept="image/*" capture="user">
+        <button class="primary" onclick="checkIn()">Check in</button>
+      </div>
+      <div id="outBox" style="display:none">
+        <p id="openTxt" class="big"></p>
+        <button class="warn" onclick="checkOut()">Check out</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Today's work log</h2>
+      <label for="logClient">Client</label>
+      <select id="logClient"></select>
+      <label for="task">Task</label>
+      <select id="task"></select>
+      <label for="desc">What did you do?</label>
+      <textarea id="desc" rows="3" placeholder="e.g. Vouched October purchase invoices, 120 entries"></textarea>
+      <label for="hours">Hours</label>
+      <input id="hours" type="number" step="0.25" min="0.25" max="12" inputmode="decimal" placeholder="e.g. 2.5">
+      <button class="primary" onclick="saveLog()">Save entry</button>
+      <div id="logs"></div>
+    </div>
+  </main>
+
+  <!-- OWNER -->
+  <main id="vOwner" class="view" style="display:none">
+    <nav class="tabs">
+      <button id="tToday" class="tab on" onclick="tab('today')">Today</button>
+      <button id="tComp" class="tab" onclick="tab('comp')">Compliance</button>
+      <button id="tDocs" class="tab" onclick="tab('docs')">Documents</button>
+    </nav>
+
+    <section id="pToday">
+      <div class="card row">
+        <input id="day" type="date">
+        <button class="primary inline" onclick="loadDay()">Show day</button>
+      </div>
+      <div class="tiles" id="dayTiles"></div>
+      <div class="card">
+        <h2>Map</h2>
+        <div class="small legend"><span class="dot grey"></span>Client office <span class="dot green"></span>Check-in OK <span class="dot red"></span>Flagged</div>
+        <div id="map"></div>
+      </div>
+      <div class="card">
+        <h2>Visits</h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Staff</th><th>Client</th><th>In</th><th>Out</th><th>Hours</th><th>Distance</th><th>Status</th><th>Selfie</th></tr></thead>
+          <tbody id="visits"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h2>Work logged</h2>
+        <div class="tablewrap"><table class="slim">
+          <thead><tr><th>Staff</th><th>Entries</th><th>Hours</th></tr></thead>
+          <tbody id="dayLogs"></tbody>
+        </table></div>
+        <p class="small" id="notIn"></p>
+      </div>
+    </section>
+
+    <section id="pComp" style="display:none">
+      <div class="tiles" id="compTiles"></div>
+      <div class="card">
+        <div class="row filters">
+          <button class="chip on" id="fAll" onclick="setFilter('all')">All pending</button>
+          <button class="chip" id="fOver" onclick="setFilter('over')">Overdue</button>
+          <button class="chip" id="fWeek" onclick="setFilter('week')">Due in 7 days</button>
+        </div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Client</th><th>Compliance</th><th>Period</th><th>Due</th><th>Days left</th><th>Handled by</th><th>Status</th><th></th></tr></thead>
+          <tbody id="comp"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section id="pDocs" style="display:none">
+      <div class="card">
+        <h2>Documents pending from clients</h2>
+        <div id="docs"></div>
+      </div>
+      <div class="card">
+        <h2>Request a new document</h2>
+        <div class="row">
+          <select id="nClient"></select>
+          <input id="nDoc" placeholder="Document, e.g. Bank statement">
+          <input id="nPeriod" placeholder="Period, e.g. Dec 2026">
+          <button class="primary inline" onclick="addDoc()">Add request</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

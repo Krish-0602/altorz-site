@@ -1,0 +1,61 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #0A0B0F; color: #F2F2F2; padding: 0 16px 90px; }
+.top { position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; background: #0A0B0F; border-bottom: 1px solid #1E2129; }
+.logo { font-size: 19px; font-weight: bold; } .brand { color: #C9FF5B; }
+.small { font-size: 13px; color: #A0A4AE; }
+.view { max-width: 1100px; margin: 0 auto; }
+.card { background: #16181F; border-radius: 12px; padding: 16px; margin-top: 14px; }
+.card.narrow { max-width: 420px; margin-left: auto; margin-right: auto; }
+h2 { font-size: 16px; margin: 0 0 10px; color: #C9FF5B; }
+label { display: block; font-size: 13px; color: #A0A4AE; margin: 12px 0 6px; }
+input, select, textarea { width: 100%; padding: 12px; font-size: 16px; border-radius: 8px; border: 1px solid #2E313A; background: #0F1116; color: #F2F2F2; font-family: inherit; }
+.row input, .row select { width: auto; flex: 1 1 180px; }
+button { font-family: inherit; cursor: pointer; border: 0; border-radius: 8px; font-weight: bold; }
+button:disabled { opacity: .5; cursor: default; }
+.primary { width: 100%; margin-top: 14px; padding: 14px; font-size: 17px; background: #C9FF5B; color: #0A0B0F; }
+.primary.inline { width: auto; margin-top: 0; padding: 12px 18px; font-size: 15px; }
+.warn { width: 100%; margin-top: 14px; padding: 14px; font-size: 17px; background: #FF8A65; color: #0A0B0F; }
+.ghost { background: #22252D; color: #F2F2F2; }
+.sm { padding: 8px 12px; font-size: 13px; }
+.hello { font-size: 18px; font-weight: bold; }
+.big { font-size: 17px; line-height: 1.4; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.tabs { position: sticky; top: 62px; z-index: 999; display: flex; gap: 6px; background: #0A0B0F; padding: 10px 0; }
+.tab { flex: 1; padding: 12px; font-size: 15px; background: #16181F; color: #A0A4AE; }
+.tab.on { background: #C9FF5B; color: #0A0B0F; }
+.chip { padding: 8px 12px; font-size: 13px; background: #22252D; color: #F2F2F2; }
+.chip.on { background: #C9FF5B; color: #0A0B0F; }
+.filters { margin-bottom: 10px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.tile { background: #16181F; border-radius: 12px; padding: 14px; }
+.tile .n { font-size: 28px; font-weight: bold; color: #C9FF5B; }
+.tile.red .n { color: #FF8A80; } .tile.amber .n { color: #FFD180; }
+.tile .l { font-size: 12px; color: #A0A4AE; margin-top: 4px; }
+
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
+table.slim { min-width: 280px; }
+th { text-align: left; color: #A0A4AE; font-weight: normal; padding: 8px; border-bottom: 1px solid #2A2D36; white-space: nowrap; }
+td { padding: 9px 8px; border-bottom: 1px solid #22252D; }
+tr.red td { background: #3A1E1E; } tr.amber td { background: #3A311E; }
+.ok { color: #B9F6B9; } .flag { color: #FF8A80; }
+a { color: #C9FF5B; }
+
+#map { height: 400px; border-radius: 10px; }
+.legend { margin-bottom: 8px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 10px; vertical-align: middle; }
+.dot.grey { background: #888; margin-left: 0; } .dot.green { background: #66BB6A; } .dot.red { background: #EF5350; }
+
+.log { border-top: 1px solid #2A2D36; padding: 10px 0; font-size: 14px; line-height: 1.4; }
+.hrs { float: right; color: #C9FF5B; font-weight: bold; }
+#logs { margin-top: 14px; }
+.client { border-top: 1px solid #2A2D36; padding: 12px 0; }
+.client:first-child { border-top: 0; }
+.doc { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; font-size: 14px; }
+
+#toast { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 600px; margin: 0 auto; padding: 14px; border-radius: 10px; font-size: 15px; line-height: 1.4; display: none; z-index: 2000; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+#toast.good { display: block; background: #1E3A1E; color: #B9F6B9; }
+#toast.bad { display: block; background: #3A1E1E; color: #FFB4B4; }
+#toast.info { display: block; background: #1E2A3A; color: #B4D4FF; }
