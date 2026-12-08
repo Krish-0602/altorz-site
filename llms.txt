@@ -1,0 +1,28 @@
+# Altorz
+
+> Altorz is a Mumbai-based business systems consultancy founded by Krish Borade. It builds Excel automation, automated MIS reporting (Power BI), enquiry-to-quote sales automation and custom mobile-first web applications for small and mid-sized Indian businesses, mainly distributors, traders, manufacturers and professional firms in Mumbai / MMR. Work is done online across India or in person in Mumbai.
+
+Key facts:
+- Founder: Krish Borade. Email: krish@altorz.com. Phone / WhatsApp: +91 90820 34763. Website: https://www.altorz.com
+- Calls: Monday to Saturday, 9:00-9:40 am and 6:00-7:30 pm IST. Replies within one working day.
+- First step for any service is a free discovery call or a free 15-minute review. Prices are quoted per project after seeing the client's data; no fixed public price list.
+- Demo builds shown on the site use fictional data. Client builds are done on the client's own data, under NDA.
+- AI is used for reading text and writing summaries; numbers are always calculated by formulas or code, and outputs are approved by a person before they are sent.
+
+## Services
+
+- [Services overview](https://www.altorz.com/services.html): The four services and how to pick one based on the problem.
+- [Excel Automation and the Altorz Ribbon](https://www.altorz.com/excel-automation.html): Dashboards, MIS reports, financial models, data cleaning and VBA tools built on Power Query, delivered inside a custom Excel ribbon tab. Reference ribbon: DataCleanerPro (60+ one-click cleaning commands).
+- [MIS Autopilot](https://www.altorz.com/mis-autopilot.html): Raw Tally or ERP sales and receipts exports go in; a one-click refresh produces a Power BI dashboard (sales vs target, collections, outstanding, overdue, 90+ day dues, DSO, receivables ageing, region/branch/rep filters), an AI-written owner summary built only from calculated figures, and an approved PDF email to the owner. For distributors and manufacturers.
+- [Lead-to-Order Autopilot](https://www.altorz.com/lead-to-order.html): Enquiries (English or Hinglish) are read by AI, priced from the client's own price list by code, logged in a CRM sheet, approved by a sales rep and emailed as a quote, with automatic follow-up reminders.
+- [Web Applications](https://www.altorz.com/web-applications.html): Mobile-first web apps for field teams, branches and offices, hosted on the client's own accounts with no per-user fees. Two builds: a daily sales reporting (DSR) app and FieldOps, a staff, GPS check-in and compliance tracker demo for a CA firm.
+
+## Proof and background
+
+- [Reference builds](https://www.altorz.com/reference-builds.html): Excel dashboards, automation tools, Power BI reporting and web application builds, each with problem, solution and features.
+- [About](https://www.altorz.com/about.html): Who is behind Altorz and how the work gets done.
+- [Contact](https://www.altorz.com/contact.html): Book a call, WhatsApp, email or send a brief.
+
+## Optional
+
+- [Home](https://www.altorz.com/): Summary of all services.
