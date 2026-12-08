@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /fieldops/
+
+Sitemap: https://www.altorz.com/sitemap.xml
