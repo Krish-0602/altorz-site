@@ -75,7 +75,7 @@
 .chip:hover { color: var(--accent); border-color: var(--accent); }
 
 /* ---------- Generic blocks ---------- */
-.pg-shot { width: 100%; display: block; border: 1px solid var(--border-2); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); }
+.pg-shot { width: 100%; height: auto; display: block; border: 1px solid var(--border-2); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); }
 .pg-caption { font-size: 13px; color: var(--text-dim); margin-top: 12px; line-height: 1.5; }
 .pg-notice {
   margin-top: 32px; padding: 18px 22px; border: 1px solid var(--border-2); border-left: 3px solid var(--accent);
